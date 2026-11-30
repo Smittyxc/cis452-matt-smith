@@ -184,7 +184,9 @@ int main(int argc, char *argv[]) {
     return 1;
   };
 
-  for (int i = 1; i < argc; i++) {
+  // Argument parsing
+  int i = 1;
+  while (i < argc) {
     if (std::string(argv[i]) == "-q") {
       quiet = true;
     } else if (std::string(argv[i]) == "-n") {
@@ -210,8 +212,12 @@ int main(int argc, char *argv[]) {
         return 1;
       };
     } else {
-      exec_args.push_back(argv[i]);
+      break;
     }
+    i++;
+  }
+  for (int j = i; j < argc; j++) {
+    exec_args.push_back(argv[j]);
   }
 
   if (policy == "") {
